@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Museum of Humanity | Virtual Exhibition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,21 +74,28 @@
     <div class="v-modal-backdrop"></div>
     <div class="v-modal-content">
       
-      <!-- Cinematic Transition Overlay -->
       <div class="v-transition-overlay" id="vTransition"></div>
 
       <div class="v-ui-overlay">
         <div class="v-ui-top">
-          <div class="v-instructions">Explore the room to find interactive exhibits</div>
+          <div class="v-instructions" id="vInstructions">Click & Drag to look • WASD to walk</div>
           <button class="v-modal-close" onclick="closeVirtualRoom()" aria-label="Close 3D Room">×</button>
         </div>
         
-        <!-- The Legend / Instruction Panel -->
-        <div class="v-legend">
+        <!-- Desktop Legend -->
+        <div class="v-legend" id="vLegendDesktop">
           <h4>CONTROLS</h4>
           <div class="v-legend-row"><span>W A S D</span> Walk around</div>
-          <div class="v-legend-row"><span>MOUSE</span> Look around</div>
+          <div class="v-legend-row"><span>CLICK + DRAG</span> Look around</div>
           <div class="v-legend-row"><span>CLICK</span> Interact with <div class="red-dot"></div></div>
+        </div>
+
+        <!-- Mobile D-Pad -->
+        <div class="v-mobile-controls" id="vMobileControls">
+          <button class="dpad-btn up" data-dir="forward">▲</button>
+          <button class="dpad-btn down" data-dir="backward">▼</button>
+          <button class="dpad-btn left" data-dir="left">◀</button>
+          <button class="dpad-btn right" data-dir="right">▶</button>
         </div>
 
         <div class="v-crosshair" id="vCrosshair"></div>
@@ -110,8 +117,7 @@
         <h2 id="artFocusTitle"></h2>
         <p id="artFocusDesc"></p>
         <button class="gold-button art-focus-back" onclick="closeArtFocus()">← BACK TO ROOM</button>
-        <!-- Added Auto-Resume instruction -->
-        <p class="art-focus-hint">Click the X or "Back to Room" to return. The virtual museum will automatically resume.</p>
+        <p class="art-focus-hint">Click the X or "Back to Room" to return.</p>
       </aside>
     </div>
   </div>
