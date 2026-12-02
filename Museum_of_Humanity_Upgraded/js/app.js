@@ -161,11 +161,6 @@ function playRoomVideoById(videoId, title) {
 function closeVideo() {
   document.getElementById("videoModal").classList.remove("open");
   document.getElementById("videoFrame").innerHTML = "";
-  if (window.isVirtualRoomOpen) {
-    setTimeout(() => {
-      document.getElementById("v-canvas-container").requestPointerLock();
-    }, 100);
-  }
 }
 
 function openJournal() {
@@ -188,11 +183,6 @@ function showArtFocus(exhibit) {
 function closeArtFocus() {
   document.getElementById("artFocus").classList.remove("open");
   document.getElementById("artFocus").setAttribute("aria-hidden", "true");
-  if (window.isVirtualRoomOpen) {
-    setTimeout(() => {
-      document.getElementById("v-canvas-container").requestPointerLock();
-    }, 100);
-  }
 }
 
 // Next Room Modal logic
@@ -210,11 +200,6 @@ function openNextRoomPrompt(nextId) {
 
 function closeNextRoomModal() {
   document.getElementById("nextRoomModal").classList.remove("open");
-  if (window.isVirtualRoomOpen) {
-    setTimeout(() => {
-      document.getElementById("v-canvas-container").requestPointerLock();
-    }, 100);
-  }
 }
 
 function goToNextRoom() {
